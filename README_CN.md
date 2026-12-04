@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+**技术栈** · MATLAB, numerical estimation, covariance analysis
+
 ## 项目简介
 
 利用模拟测距和测角观测估计二维圆轨道半径及初相。
@@ -34,9 +36,17 @@ $$
 
 独立脚本生成并处理 471 条模拟观测，导出两张曲线。随机观测噪声由原有脚本生成。
 
+![471 条模拟观测的估计和协方差](figures/simulated-orbit-estimation.png)
+
+*471 条模拟观测的估计和协方差*
+
+![本次模拟的信息矩阵条件数](figures/information-matrix-conditioning.png)
+
+*本次模拟的信息矩阵条件数*
+
 ## 仓库结构
 
-本仓库提供中英文技术说明。原始支撑资料及可用的复现产物收录在配套本地资料包。
+公开版本提供双语技术说明、架构图和已审查的计算曲线。下方运行说明对应历史工程环境与入口。
 
 ## 环境与用法
 
