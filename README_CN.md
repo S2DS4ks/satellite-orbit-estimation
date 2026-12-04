@@ -2,11 +2,9 @@
 
 [English](README.md)
 
-**技术栈** · MATLAB, numerical estimation, covariance analysis
-
-## 项目简介
-
 利用模拟测距和测角观测估计二维圆轨道半径及初相。
+
+**技术栈** · MATLAB, numerical estimation, covariance analysis
 
 ## 系统架构
 
@@ -19,43 +17,30 @@ flowchart LR
     A --> B --> C --> D
 ```
 
+## 观测几何与加权
 
-## 数学模型
+用测距和测角拟合二维圆轨道半径与初相。角度残差应处理周期边界。加权用于处理两种观测量的单位差异。信息矩阵的条件数同时受几何和参数尺度影响。
 
 $$
-n=\sqrt{\mu/R^3},\qquad p(t)=R[\cos(\theta_0+nt),\sin(\theta_0+nt)]^\mathsf T
+\rho_i=\lVert p-s_i\rVert_2,\quad \beta_i=\operatorname{atan2}(p_y-s_{iy},p_x-s_{ix}),\quad \min_\theta \lVert W^{1/2}(z-h(\theta))\rVert_2^2
 $$
 
-## 算法与实现
+## 历史结果与验证边界
 
-圆轨道传播后生成相对测站观测及雅可比矩阵，对比批量估计、递推更新与协方差。
+存档复算在 MATLAB R2024a 处理 471 条模拟观测并输出协方差和条件数曲线。结论限于仿真场景。
 
-## 实验或仿真结果
+![历史离线脚本复算 · information-matrix-conditioning](figures/information-matrix-conditioning.png)
 
-观测与噪声均为模拟。历史误差值依赖对应脚本和设置，另见本地复现记录及重绘曲线。
+![历史离线脚本复算 · simulated-orbit-estimation](figures/simulated-orbit-estimation.png)
 
-独立脚本生成并处理 471 条模拟观测，导出两张曲线。随机观测噪声由原有脚本生成。
+## 运行方式
 
-![471 条模拟观测的估计和协方差](figures/simulated-orbit-estimation.png)
+**公开参考实现（本轮整理）**
 
-*471 条模拟观测的估计和协方差*
+运行 `python -m pip install -r requirements.txt`，再执行 `python examples/orbit_reference.py`。NumPy 参考程序从无噪声输入恢复 7000 km 和 0.3 rad，仅演示批量估计。
 
-![本次模拟的信息矩阵条件数](figures/information-matrix-conditioning.png)
+公开参考使用通用参数或合成输入，历史结果来自各自原工程。
 
-*本次模拟的信息矩阵条件数*
+## 证据与来源
 
-## 仓库结构
-
-公开版本提供双语技术说明、架构图和已审查的计算曲线。下方运行说明对应历史工程环境与入口。
-
-## 环境与用法
-
-MATLAB。orbit_full.m 是独立仿真入口。feitong1.m 使用符号求导，需要 Symbolic Math Toolbox。
-
-## 证据来源与署名
-
-orbit_full.m、main1.m 和 orbit_cov_analysis.m。不同脚本使用不同单位约定。
-
-核对课程资料、报告身份字段及代码来源。部分脚本头部记录辅助实现痕迹。
-
-原始资产的再分发须获得相应权利人的许可。
+来源：独立轨道仿真脚本、其他递推估计脚本和存档模拟曲线。
